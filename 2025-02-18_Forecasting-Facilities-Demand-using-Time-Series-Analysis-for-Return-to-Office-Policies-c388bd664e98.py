@@ -1,13 +1,15 @@
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report
 from sklearn.model_selection import TimeSeriesSplit
 from statsmodels.tsa.arima.model import ARIMA
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def plot_daily_badge_in_counts(daily_badges) -> None:
@@ -112,7 +114,6 @@ def main() -> None:
 
     df_badge = pd.DataFrame(badge_data, columns=["Employee_ID", "Day", "Badge_In", "Badge_Out"])
     daily_badges = df_badge.groupby("Day").size()
-    signalplot.apply(font_family="serif")
     n_employees = 1000
     n_days = 300
     badge_data = []
